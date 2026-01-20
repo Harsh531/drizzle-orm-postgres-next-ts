@@ -1,36 +1,127 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Drizzle Neon Postgres Next.js Todo App
 
-## Getting Started
+A modern, full-stack todo application built with Next.js 16, TypeScript, Drizzle ORM, and Neon PostgreSQL. This project demonstrates server-side rendering, server actions, and database integration with a clean, responsive UI using Tailwind CSS.
 
-First, run the development server:
+## 🚀 Tech Stack
+
+- **Frontend**: Next.js 16 (App Router), React 19, TypeScript
+- **Styling**: Tailwind CSS v4
+- **Database**: PostgreSQL (hosted on Neon)
+- **ORM**: Drizzle ORM
+- **Package Manager**: pnpm
+- **Deployment**: Ready for Vercel/Netlify
+
+## ✨ Features
+
+- ✅ Add new todos with a simple form
+- 📝 View all todos in a clean list
+- 🗄️ Persistent storage with PostgreSQL
+- 🔄 Server-side rendering and data fetching
+- 🎨 Responsive design with Tailwind CSS
+- ⚡ Server Actions for form handling
+- 🔧 TypeScript for type safety
+
+## 📋 Prerequisites
+
+Before running this project, make sure you have:
+
+- Node.js 18+ installed
+- pnpm package manager (`npm install -g pnpm`)
+- A Neon PostgreSQL database account
+
+## 🛠️ Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone <your-repo-url>
+   cd drizzle-neon-postgres-next-ts
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   pnpm install
+   ```
+
+3. **Set up environment variables:**
+   Create a `.env` file in the root directory:
+   ```env
+   DATABASE_URL="your-neon-database-connection-string"
+   ```
+   Get your connection string from [Neon Console](https://console.neon.tech/).
+
+4. **Set up the database:**
+   ```bash
+   # Generate and run migrations
+   pnpm drizzle-kit migrate
+   ```
+
+## 🚀 Running the Application
+
+Start the development server:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📜 Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `pnpm dev` - Start development server
+- `pnpm build` - Build for production
+- `pnpm start` - Start production server
+- `pnpm lint` - Run ESLint
 
-## Learn More
+## 🏗️ Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   ├── globals.css          # Global styles
+│   ├── layout.tsx           # Root layout
+│   └── page.tsx             # Home page with todos
+├── components/
+│   ├── add-todo.tsx         # Form to add new todos
+│   └── todo-list.tsx        # Display list of todos
+├── actions/
+│   └── todo-actions.ts      # Server actions for todo operations
+└── db/
+    └── drizzle/
+        ├── drizzle.ts       # Database connection
+        ├── schema.ts        # Database schema
+        └── migrations/      # Database migrations
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🗄️ Database Schema
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The application uses a simple `todo` table:
 
-## Deploy on Vercel
+```sql
+CREATE TABLE todo (
+    id INTEGER PRIMARY KEY,
+    text TEXT NOT NULL,
+    done BOOLEAN DEFAULT FALSE NOT NULL,
+    created_at TIMESTAMP DEFAULT NOW() NOT NULL
+);
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🚀 Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This app is ready to deploy on Vercel:
+
+1. Push your code to GitHub
+2. Connect your repo to Vercel
+3. Add your `DATABASE_URL` environment variable in Vercel dashboard
+4. Deploy!
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Run tests and linting
+5. Submit a pull request
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
